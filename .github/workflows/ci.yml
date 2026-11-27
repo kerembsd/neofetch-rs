@@ -18,5 +18,7 @@ jobs:
         run: cargo build --release
       - name: Smoke test
         run: |
-          ./target/release/neofetch --version
           ./target/release/neofetch --stdout --config none
+          out=$(./target/release/neofetch --version || true)
+          echo "$out"
+          test "$out" = "Neofetch 7.1.0"
