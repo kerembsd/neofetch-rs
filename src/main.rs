@@ -6849,6 +6849,7 @@ fn dir_2(
             let __arith_val = {
                 __shell.set_array("pkgs", pkgs.clone());
                 let __res = __shell.eval_arith("packages+=${#pkgs[@]}");
+                pkgs = __shell.get_array("pkgs").to_vec();
                 __res
             };
             __shell.set_status(if __arith_val != 0 { 0 } else { 1 });
@@ -6856,7 +6857,8 @@ fn dir_2(
         {
             let __args: Vec<String> = vec![
                 ({ __shell.set_array("pkgs", pkgs.clone()); let __res = __shell
-                .eval_arith("${#pkgs[@]}-pkgs_h"); __res }).to_string()
+                .eval_arith("${#pkgs[@]}-pkgs_h"); pkgs = __shell.get_array("pkgs")
+                .to_vec(); __res }).to_string()
             ];
             let __arg_refs: Vec<&str> = __args.iter().map(String::as_str).collect();
             pac(__shell, &__arg_refs)?;
@@ -26502,7 +26504,7 @@ fn prin(
                 {
                     let __args: Vec<String> = vec![
                         { let __val = __shell.get_var_or_env_checked("string",
-                        "neofetch", 1usize); let __pat = String::from("\u{1b}[0m"); let
+                        "neofetch", 1usize); let __pat = String::from("\u{1b}\\[0m"); let
                         __repl = String::from(""); bash2rust_runtime::param_replace(__val
                         .as_str(), __pat.as_str(), __repl.as_str(), true,) }
                     ];
@@ -26907,7 +26909,7 @@ fn strip_sequences(
         {
             let __val = {
                 let __val = String::from(args.get(0usize).copied().unwrap_or(""));
-                let __pat = String::from("\u{1b}[3[0-9]m");
+                let __pat = String::from("\u{1b}\\[3[0-9]m");
                 let __repl = String::from("");
                 bash2rust_runtime::param_replace(
                     __val.as_str(),
@@ -26922,7 +26924,7 @@ fn strip_sequences(
         {
             let __val = {
                 let __val = __shell.get_var_or_env_checked("strip", "neofetch", 1usize);
-                let __pat = String::from("\u{1b}[[0-9]m");
+                let __pat = String::from("\u{1b}\\[[0-9]m");
                 let __repl = String::from("");
                 bash2rust_runtime::param_replace(
                     __val.as_str(),
@@ -26952,7 +26954,7 @@ fn strip_sequences(
         {
             let __val = {
                 let __val = __shell.get_var_or_env_checked("strip", "neofetch", 1usize);
-                let __pat = String::from("\u{1b}[38;5;[0-9]m");
+                let __pat = String::from("\u{1b}\\[38;5;[0-9]m");
                 let __repl = String::from("");
                 bash2rust_runtime::param_replace(
                     __val.as_str(),
@@ -26967,7 +26969,7 @@ fn strip_sequences(
         {
             let __val = {
                 let __val = __shell.get_var_or_env_checked("strip", "neofetch", 1usize);
-                let __pat = String::from("\u{1b}[38;5;[0-9][0-9]m");
+                let __pat = String::from("\u{1b}\\[38;5;[0-9][0-9]m");
                 let __repl = String::from("");
                 bash2rust_runtime::param_replace(
                     __val.as_str(),
@@ -26982,7 +26984,7 @@ fn strip_sequences(
         {
             let __val = {
                 let __val = __shell.get_var_or_env_checked("strip", "neofetch", 1usize);
-                let __pat = String::from("\u{1b}[38;5;[0-9][0-9][0-9]m");
+                let __pat = String::from("\u{1b}\\[38;5;[0-9][0-9][0-9]m");
                 let __repl = String::from("");
                 bash2rust_runtime::param_replace(
                     __val.as_str(),
@@ -43109,332 +43111,332 @@ fn __dispatch_dynamic_fn(
 ) -> Result<Option<i32>, Box<dyn std::error::Error>> {
     if let Some(__ov) = __shell.get_fn_override(prog).map(str::to_owned) {
         match __ov.as_str() {
-            "get_term" => {
-                get_term(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_uptime" => {
-                get_uptime(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_local_ip" => {
-                get_local_ip(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_wm_theme" => {
-                get_wm_theme(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "cache_uname" => {
-                cache_uname(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "set_colors" => {
-                set_colors(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_distro" => {
-                get_distro(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_song" => {
-                get_song(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "trim_quotes" => {
-                trim_quotes(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_theme" => {
-                get_theme(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "print_info" => {
-                print_info(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_term_size" => {
-                get_term_size(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_window_size" => {
-                get_window_size(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_kernel" => {
-                get_kernel(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_memory" => {
-                get_memory(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "term_padding" => {
-                term_padding(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_simple" => {
-                get_simple(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "pac" => {
-                pac(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "stdout" => {
-                stdout(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_os" => {
-                get_os(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_title" => {
-                get_title(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_de" => {
-                get_de(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "mate_get" => {
-                mate_get(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "info" => {
-                info(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "old_functions" => {
-                old_functions(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "nix-user-pkgs" => {
-                nix_user_pkgs(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_full_path" => {
-                get_full_path(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_gpu" => {
-                get_gpu(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "bar" => {
-                bar(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_resolution" => {
-                get_resolution(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_cpu" => {
-                get_cpu(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "set_text_colors" => {
-                set_text_colors(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_process_name" => {
-                get_process_name(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "kde_config_dir" => {
-                kde_config_dir(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
             "get_model" => {
                 get_model(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "print_ascii" => {
-                print_ascii(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "trim" => {
-                trim(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "dynamic_prompt" => {
-                dynamic_prompt(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_cache_dir" => {
-                get_cache_dir(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "color" => {
-                color(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_image_source" => {
-                get_image_source(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_disk" => {
-                get_disk(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "make_thumbnail" => {
-                make_thumbnail(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "dir" => {
-                dir(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_gpu_driver" => {
-                get_gpu_driver(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_underline" => {
-                get_underline(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "has" => {
-                has(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_users" => {
-                get_users(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_style" => {
-                get_style(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_public_ip" => {
-                get_public_ip(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "main" => {
-                main_2(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_line_break" => {
-                get_line_break(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_font" => {
-                get_font(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_w3m_img_path" => {
-                get_w3m_img_path(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
             "get_image_size" => {
                 get_image_size(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
-            "display_image" => {
-                display_image(__shell, args)?;
+            "dynamic_prompt" => {
+                dynamic_prompt(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
-            "get_cpu_usage" => {
-                get_cpu_usage(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "image_backend" => {
-                image_backend(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_wallpaper" => {
-                get_wallpaper(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "usage" => {
-                usage(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_wm" => {
-                get_wm(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "tot" => {
-                tot(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_locale" => {
-                get_locale(__shell, args)?;
+            "get_simple" => {
+                get_simple(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
             "decode_url" => {
                 decode_url(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
-            "get_ppid" => {
-                get_ppid(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_user_config" => {
-                get_user_config(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "prin" => {
-                prin(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_distro_ascii" => {
-                get_distro_ascii(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "err" => {
-                err(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "strip_sequences" => {
-                strip_sequences(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_song_dbus" => {
-                get_song_dbus(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_shell" => {
-                get_shell(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "to_off" => {
-                to_off(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_battery" => {
-                get_battery(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_bold" => {
-                get_bold(__shell, args)?;
-                return Ok(Some(__shell.last_status));
-            }
-            "get_args" => {
-                get_args(__shell, args)?;
+            "get_users" => {
+                get_users(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
             "get_packages" => {
                 get_packages(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
-            "get_cols" => {
-                get_cols(__shell, args)?;
+            "dir" => {
+                dir(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
-            "cache" => {
-                cache(__shell, args)?;
+            "strip_sequences" => {
+                strip_sequences(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
-            "get_term_font" => {
-                get_term_font(__shell, args)?;
+            "set_colors" => {
+                set_colors(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
             "to_ascii" => {
                 to_ascii(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
+            "get_de" => {
+                get_de(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_wm_theme" => {
+                get_wm_theme(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_theme" => {
+                get_theme(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_song_dbus" => {
+                get_song_dbus(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_full_path" => {
+                get_full_path(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_public_ip" => {
+                get_public_ip(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_wm" => {
+                get_wm(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "color" => {
+                color(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_w3m_img_path" => {
+                get_w3m_img_path(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "usage" => {
+                usage(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_wallpaper" => {
+                get_wallpaper(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_gpu" => {
+                get_gpu(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_line_break" => {
+                get_line_break(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "trim_quotes" => {
+                trim_quotes(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_shell" => {
+                get_shell(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_distro" => {
+                get_distro(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_window_size" => {
+                get_window_size(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_distro_ascii" => {
+                get_distro_ascii(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "bar" => {
+                bar(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_ppid" => {
+                get_ppid(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_cpu" => {
+                get_cpu(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "print_info" => {
+                print_info(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_song" => {
+                get_song(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "err" => {
+                err(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_kernel" => {
+                get_kernel(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "main" => {
+                main_2(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_args" => {
+                get_args(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_image_source" => {
+                get_image_source(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_underline" => {
+                get_underline(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "display_image" => {
+                display_image(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_resolution" => {
+                get_resolution(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_title" => {
+                get_title(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_battery" => {
+                get_battery(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_gpu_driver" => {
+                get_gpu_driver(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "to_off" => {
+                to_off(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_term_size" => {
+                get_term_size(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "make_thumbnail" => {
+                make_thumbnail(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_user_config" => {
+                get_user_config(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_term_font" => {
+                get_term_font(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "pac" => {
+                pac(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_cols" => {
+                get_cols(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "print_ascii" => {
+                print_ascii(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_local_ip" => {
+                get_local_ip(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "tot" => {
+                tot(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "image_backend" => {
+                image_backend(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "info" => {
+                info(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_memory" => {
+                get_memory(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "has" => {
+                has(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "mate_get" => {
+                mate_get(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "nix-user-pkgs" => {
+                nix_user_pkgs(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "prin" => {
+                prin(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "trim" => {
+                trim(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_bold" => {
+                get_bold(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "stdout" => {
+                stdout(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_process_name" => {
+                get_process_name(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_locale" => {
+                get_locale(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_style" => {
+                get_style(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "old_functions" => {
+                old_functions(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
             "get_icons" => {
                 get_icons(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_os" => {
+                get_os(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_font" => {
+                get_font(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_disk" => {
+                get_disk(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "cache" => {
+                cache(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_cache_dir" => {
+                get_cache_dir(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "cache_uname" => {
+                cache_uname(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "kde_config_dir" => {
+                kde_config_dir(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_cpu_usage" => {
+                get_cpu_usage(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "set_text_colors" => {
+                set_text_colors(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_uptime" => {
+                get_uptime(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "term_padding" => {
+                term_padding(__shell, args)?;
+                return Ok(Some(__shell.last_status));
+            }
+            "get_term" => {
+                get_term(__shell, args)?;
                 return Ok(Some(__shell.last_status));
             }
             "tot_2" => {
@@ -43468,332 +43470,332 @@ fn __dispatch_dynamic_fn(
         return Ok(Some(__res?));
     }
     match prog {
-        "get_term" => {
-            get_term(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_uptime" => {
-            get_uptime(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_local_ip" => {
-            get_local_ip(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_wm_theme" => {
-            get_wm_theme(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "cache_uname" => {
-            cache_uname(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "set_colors" => {
-            set_colors(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_distro" => {
-            get_distro(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_song" => {
-            get_song(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "trim_quotes" => {
-            trim_quotes(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_theme" => {
-            get_theme(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "print_info" => {
-            print_info(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_term_size" => {
-            get_term_size(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_window_size" => {
-            get_window_size(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_kernel" => {
-            get_kernel(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_memory" => {
-            get_memory(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "term_padding" => {
-            term_padding(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_simple" => {
-            get_simple(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "pac" => {
-            pac(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "stdout" => {
-            stdout(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_os" => {
-            get_os(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_title" => {
-            get_title(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_de" => {
-            get_de(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "mate_get" => {
-            mate_get(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "info" => {
-            info(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "old_functions" => {
-            old_functions(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "nix-user-pkgs" => {
-            nix_user_pkgs(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_full_path" => {
-            get_full_path(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_gpu" => {
-            get_gpu(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "bar" => {
-            bar(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_resolution" => {
-            get_resolution(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_cpu" => {
-            get_cpu(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "set_text_colors" => {
-            set_text_colors(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_process_name" => {
-            get_process_name(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "kde_config_dir" => {
-            kde_config_dir(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
         "get_model" => {
             get_model(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "print_ascii" => {
-            print_ascii(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "trim" => {
-            trim(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "dynamic_prompt" => {
-            dynamic_prompt(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_cache_dir" => {
-            get_cache_dir(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "color" => {
-            color(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_image_source" => {
-            get_image_source(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_disk" => {
-            get_disk(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "make_thumbnail" => {
-            make_thumbnail(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "dir" => {
-            dir(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_gpu_driver" => {
-            get_gpu_driver(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_underline" => {
-            get_underline(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "has" => {
-            has(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_users" => {
-            get_users(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_style" => {
-            get_style(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_public_ip" => {
-            get_public_ip(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "main" => {
-            main_2(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_line_break" => {
-            get_line_break(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_font" => {
-            get_font(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_w3m_img_path" => {
-            get_w3m_img_path(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
         "get_image_size" => {
             get_image_size(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
-        "display_image" => {
-            display_image(__shell, args)?;
+        "dynamic_prompt" => {
+            dynamic_prompt(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
-        "get_cpu_usage" => {
-            get_cpu_usage(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "image_backend" => {
-            image_backend(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_wallpaper" => {
-            get_wallpaper(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "usage" => {
-            usage(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_wm" => {
-            get_wm(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "tot" => {
-            tot(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_locale" => {
-            get_locale(__shell, args)?;
+        "get_simple" => {
+            get_simple(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
         "decode_url" => {
             decode_url(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
-        "get_ppid" => {
-            get_ppid(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_user_config" => {
-            get_user_config(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "prin" => {
-            prin(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_distro_ascii" => {
-            get_distro_ascii(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "err" => {
-            err(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "strip_sequences" => {
-            strip_sequences(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_song_dbus" => {
-            get_song_dbus(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_shell" => {
-            get_shell(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "to_off" => {
-            to_off(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_battery" => {
-            get_battery(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_bold" => {
-            get_bold(__shell, args)?;
-            return Ok(Some(__shell.last_status));
-        }
-        "get_args" => {
-            get_args(__shell, args)?;
+        "get_users" => {
+            get_users(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
         "get_packages" => {
             get_packages(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
-        "get_cols" => {
-            get_cols(__shell, args)?;
+        "dir" => {
+            dir(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
-        "cache" => {
-            cache(__shell, args)?;
+        "strip_sequences" => {
+            strip_sequences(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
-        "get_term_font" => {
-            get_term_font(__shell, args)?;
+        "set_colors" => {
+            set_colors(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
         "to_ascii" => {
             to_ascii(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
+        "get_de" => {
+            get_de(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_wm_theme" => {
+            get_wm_theme(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_theme" => {
+            get_theme(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_song_dbus" => {
+            get_song_dbus(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_full_path" => {
+            get_full_path(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_public_ip" => {
+            get_public_ip(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_wm" => {
+            get_wm(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "color" => {
+            color(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_w3m_img_path" => {
+            get_w3m_img_path(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "usage" => {
+            usage(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_wallpaper" => {
+            get_wallpaper(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_gpu" => {
+            get_gpu(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_line_break" => {
+            get_line_break(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "trim_quotes" => {
+            trim_quotes(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_shell" => {
+            get_shell(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_distro" => {
+            get_distro(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_window_size" => {
+            get_window_size(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_distro_ascii" => {
+            get_distro_ascii(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "bar" => {
+            bar(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_ppid" => {
+            get_ppid(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_cpu" => {
+            get_cpu(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "print_info" => {
+            print_info(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_song" => {
+            get_song(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "err" => {
+            err(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_kernel" => {
+            get_kernel(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "main" => {
+            main_2(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_args" => {
+            get_args(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_image_source" => {
+            get_image_source(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_underline" => {
+            get_underline(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "display_image" => {
+            display_image(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_resolution" => {
+            get_resolution(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_title" => {
+            get_title(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_battery" => {
+            get_battery(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_gpu_driver" => {
+            get_gpu_driver(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "to_off" => {
+            to_off(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_term_size" => {
+            get_term_size(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "make_thumbnail" => {
+            make_thumbnail(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_user_config" => {
+            get_user_config(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_term_font" => {
+            get_term_font(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "pac" => {
+            pac(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_cols" => {
+            get_cols(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "print_ascii" => {
+            print_ascii(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_local_ip" => {
+            get_local_ip(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "tot" => {
+            tot(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "image_backend" => {
+            image_backend(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "info" => {
+            info(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_memory" => {
+            get_memory(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "has" => {
+            has(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "mate_get" => {
+            mate_get(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "nix-user-pkgs" => {
+            nix_user_pkgs(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "prin" => {
+            prin(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "trim" => {
+            trim(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_bold" => {
+            get_bold(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "stdout" => {
+            stdout(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_process_name" => {
+            get_process_name(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_locale" => {
+            get_locale(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_style" => {
+            get_style(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "old_functions" => {
+            old_functions(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
         "get_icons" => {
             get_icons(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_os" => {
+            get_os(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_font" => {
+            get_font(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_disk" => {
+            get_disk(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "cache" => {
+            cache(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_cache_dir" => {
+            get_cache_dir(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "cache_uname" => {
+            cache_uname(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "kde_config_dir" => {
+            kde_config_dir(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_cpu_usage" => {
+            get_cpu_usage(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "set_text_colors" => {
+            set_text_colors(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_uptime" => {
+            get_uptime(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "term_padding" => {
+            term_padding(__shell, args)?;
+            return Ok(Some(__shell.last_status));
+        }
+        "get_term" => {
+            get_term(__shell, args)?;
             return Ok(Some(__shell.last_status));
         }
         "tot_2" => {
@@ -43829,88 +43831,88 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     __shell
         .register_functions(
             &[
-                "get_term",
-                "get_uptime",
-                "get_local_ip",
-                "get_wm_theme",
-                "cache_uname",
-                "set_colors",
-                "get_distro",
-                "get_song",
-                "trim_quotes",
-                "get_theme",
-                "print_info",
-                "get_term_size",
-                "get_window_size",
-                "get_kernel",
-                "get_memory",
-                "term_padding",
-                "get_simple",
-                "pac",
-                "stdout",
-                "get_os",
-                "get_title",
-                "get_de",
-                "mate_get",
-                "info",
-                "old_functions",
-                "nix-user-pkgs",
-                "get_full_path",
-                "get_gpu",
-                "bar",
-                "get_resolution",
-                "get_cpu",
-                "set_text_colors",
-                "get_process_name",
-                "kde_config_dir",
                 "get_model",
-                "print_ascii",
-                "trim",
-                "dynamic_prompt",
-                "get_cache_dir",
-                "color",
-                "get_image_source",
-                "get_disk",
-                "make_thumbnail",
-                "dir",
-                "get_gpu_driver",
-                "get_underline",
-                "has",
-                "get_users",
-                "get_style",
-                "get_public_ip",
-                "main",
-                "get_line_break",
-                "get_font",
-                "get_w3m_img_path",
                 "get_image_size",
-                "display_image",
-                "get_cpu_usage",
-                "image_backend",
-                "get_wallpaper",
-                "usage",
-                "get_wm",
-                "tot",
-                "get_locale",
+                "dynamic_prompt",
+                "get_simple",
                 "decode_url",
-                "get_ppid",
-                "get_user_config",
-                "prin",
-                "get_distro_ascii",
-                "err",
-                "strip_sequences",
-                "get_song_dbus",
-                "get_shell",
-                "to_off",
-                "get_battery",
-                "get_bold",
-                "get_args",
+                "get_users",
                 "get_packages",
-                "get_cols",
-                "cache",
-                "get_term_font",
+                "dir",
+                "strip_sequences",
+                "set_colors",
                 "to_ascii",
+                "get_de",
+                "get_wm_theme",
+                "get_theme",
+                "get_song_dbus",
+                "get_full_path",
+                "get_public_ip",
+                "get_wm",
+                "color",
+                "get_w3m_img_path",
+                "usage",
+                "get_wallpaper",
+                "get_gpu",
+                "get_line_break",
+                "trim_quotes",
+                "get_shell",
+                "get_distro",
+                "get_window_size",
+                "get_distro_ascii",
+                "bar",
+                "get_ppid",
+                "get_cpu",
+                "print_info",
+                "get_song",
+                "err",
+                "get_kernel",
+                "main",
+                "get_args",
+                "get_image_source",
+                "get_underline",
+                "display_image",
+                "get_resolution",
+                "get_title",
+                "get_battery",
+                "get_gpu_driver",
+                "to_off",
+                "get_term_size",
+                "make_thumbnail",
+                "get_user_config",
+                "get_term_font",
+                "pac",
+                "get_cols",
+                "print_ascii",
+                "get_local_ip",
+                "tot",
+                "image_backend",
+                "info",
+                "get_memory",
+                "has",
+                "mate_get",
+                "nix-user-pkgs",
+                "prin",
+                "trim",
+                "get_bold",
+                "stdout",
+                "get_process_name",
+                "get_locale",
+                "get_style",
+                "old_functions",
                 "get_icons",
+                "get_os",
+                "get_font",
+                "get_disk",
+                "cache",
+                "get_cache_dir",
+                "cache_uname",
+                "kde_config_dir",
+                "get_cpu_usage",
+                "set_text_colors",
+                "get_uptime",
+                "term_padding",
+                "get_term",
             ],
         );
     let _ = &mut __shell;
@@ -43933,11 +43935,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut bash_version = String::from("${BASH_VERSINFO[0]:-5}");
     __shell.set_var("bash_version", bash_version.clone());
     if __shell.has_namerefs() {
-        if let Some(__v) = __shell.get_var("bash_version") {
-            bash_version = __v.to_owned();
-        }
         if let Some(__v) = __shell.get_var("version") {
             version = __v.to_owned();
+        }
+        if let Some(__v) = __shell.get_var("bash_version") {
+            bash_version = __v.to_owned();
         }
     }
     __shell.set_status(0);
@@ -43979,11 +43981,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     __shell.set_var("sys_locale", sys_locale.clone());
     if __shell.has_namerefs() {
-        if let Some(__v) = __shell.get_var("bash_version") {
-            bash_version = __v.to_owned();
-        }
         if let Some(__v) = __shell.get_var("version") {
             version = __v.to_owned();
+        }
+        if let Some(__v) = __shell.get_var("bash_version") {
+            bash_version = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("sys_locale") {
             sys_locale = __v.to_owned();
@@ -44004,17 +44006,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     __shell.set_var("XDG_CONFIG_HOME", xdg_config_home.clone());
     if __shell.has_namerefs() {
+        if let Some(__v) = __shell.get_var("sys_locale") {
+            sys_locale = __v.to_owned();
+        }
+        if let Some(__v) = __shell.get_var("version") {
+            version = __v.to_owned();
+        }
         if let Some(__v) = __shell.get_var("bash_version") {
             bash_version = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("XDG_CONFIG_HOME") {
             xdg_config_home = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("version") {
-            version = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("sys_locale") {
-            sys_locale = __v.to_owned();
         }
     }
     __shell.set_status(0);
@@ -44024,43 +44026,43 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
     __shell.set_var("PATH", path.clone());
     if __shell.has_namerefs() {
-        if let Some(__v) = __shell.get_var("bash_version") {
-            bash_version = __v.to_owned();
+        if let Some(__v) = __shell.get_var("sys_locale") {
+            sys_locale = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("PATH") {
             path = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("XDG_CONFIG_HOME") {
-            xdg_config_home = __v.to_owned();
-        }
         if let Some(__v) = __shell.get_var("version") {
             version = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("sys_locale") {
-            sys_locale = __v.to_owned();
+        if let Some(__v) = __shell.get_var("bash_version") {
+            bash_version = __v.to_owned();
+        }
+        if let Some(__v) = __shell.get_var("XDG_CONFIG_HOME") {
+            xdg_config_home = __v.to_owned();
         }
     }
     __shell.set_status(0);
     let mut reset = String::from("\\e[0m");
     __shell.set_var("reset", reset.clone());
     if __shell.has_namerefs() {
-        if let Some(__v) = __shell.get_var("bash_version") {
-            bash_version = __v.to_owned();
+        if let Some(__v) = __shell.get_var("sys_locale") {
+            sys_locale = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("PATH") {
             path = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("reset") {
-            reset = __v.to_owned();
+        if let Some(__v) = __shell.get_var("version") {
+            version = __v.to_owned();
+        }
+        if let Some(__v) = __shell.get_var("bash_version") {
+            bash_version = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("XDG_CONFIG_HOME") {
             xdg_config_home = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("version") {
-            version = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("sys_locale") {
-            sys_locale = __v.to_owned();
+        if let Some(__v) = __shell.get_var("reset") {
+            reset = __v.to_owned();
         }
     }
     __shell.set_status(0);
@@ -44074,49 +44076,49 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut lc_all = String::from("C");
     __shell.set_var("LC_ALL", lc_all.clone());
     if __shell.has_namerefs() {
-        if let Some(__v) = __shell.get_var("bash_version") {
-            bash_version = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("PATH") {
-            path = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("reset") {
-            reset = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("XDG_CONFIG_HOME") {
-            xdg_config_home = __v.to_owned();
+        if let Some(__v) = __shell.get_var("sys_locale") {
+            sys_locale = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("LC_ALL") {
             lc_all = __v.to_owned();
         }
+        if let Some(__v) = __shell.get_var("PATH") {
+            path = __v.to_owned();
+        }
         if let Some(__v) = __shell.get_var("version") {
             version = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("sys_locale") {
-            sys_locale = __v.to_owned();
+        if let Some(__v) = __shell.get_var("bash_version") {
+            bash_version = __v.to_owned();
+        }
+        if let Some(__v) = __shell.get_var("XDG_CONFIG_HOME") {
+            xdg_config_home = __v.to_owned();
+        }
+        if let Some(__v) = __shell.get_var("reset") {
+            reset = __v.to_owned();
         }
     }
     __shell.set_status(0);
     let mut lang = String::from("C");
     __shell.set_var("LANG", lang.clone());
     if __shell.has_namerefs() {
+        if let Some(__v) = __shell.get_var("sys_locale") {
+            sys_locale = __v.to_owned();
+        }
         if let Some(__v) = __shell.get_var("LC_ALL") {
             lc_all = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("LANG") {
-            lang = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("XDG_CONFIG_HOME") {
             xdg_config_home = __v.to_owned();
         }
+        if let Some(__v) = __shell.get_var("bash_version") {
+            bash_version = __v.to_owned();
+        }
         if let Some(__v) = __shell.get_var("reset") {
             reset = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("sys_locale") {
-            sys_locale = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("bash_version") {
-            bash_version = __v.to_owned();
+        if let Some(__v) = __shell.get_var("LANG") {
+            lang = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("PATH") {
             path = __v.to_owned();
@@ -44130,26 +44132,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     std::env::set_var("GIO_EXTRA_MODULES", &gio_extra_modules);
     __shell.set_var("GIO_EXTRA_MODULES", gio_extra_modules.clone());
     if __shell.has_namerefs() {
+        if let Some(__v) = __shell.get_var("sys_locale") {
+            sys_locale = __v.to_owned();
+        }
         if let Some(__v) = __shell.get_var("LC_ALL") {
             lc_all = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("LANG") {
-            lang = __v.to_owned();
+        if let Some(__v) = __shell.get_var("GIO_EXTRA_MODULES") {
+            gio_extra_modules = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("XDG_CONFIG_HOME") {
             xdg_config_home = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("reset") {
-            reset = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("sys_locale") {
-            sys_locale = __v.to_owned();
-        }
         if let Some(__v) = __shell.get_var("bash_version") {
             bash_version = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("GIO_EXTRA_MODULES") {
-            gio_extra_modules = __v.to_owned();
+        if let Some(__v) = __shell.get_var("reset") {
+            reset = __v.to_owned();
+        }
+        if let Some(__v) = __shell.get_var("LANG") {
+            lang = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("PATH") {
             path = __v.to_owned();
@@ -44189,26 +44191,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         __args.extend(args.iter().map(|s| (*s).to_owned()));
         let __arg_refs: Vec<&str> = __args.iter().map(String::as_str).collect();
         main_2(&mut __shell, &__arg_refs)?;
+        if let Some(__v) = __shell.get_var("sys_locale") {
+            sys_locale = __v.to_owned();
+        }
         if let Some(__v) = __shell.get_var("LC_ALL") {
             lc_all = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("LANG") {
-            lang = __v.to_owned();
+        if let Some(__v) = __shell.get_var("GIO_EXTRA_MODULES") {
+            gio_extra_modules = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("XDG_CONFIG_HOME") {
             xdg_config_home = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("reset") {
-            reset = __v.to_owned();
-        }
-        if let Some(__v) = __shell.get_var("sys_locale") {
-            sys_locale = __v.to_owned();
-        }
         if let Some(__v) = __shell.get_var("bash_version") {
             bash_version = __v.to_owned();
         }
-        if let Some(__v) = __shell.get_var("GIO_EXTRA_MODULES") {
-            gio_extra_modules = __v.to_owned();
+        if let Some(__v) = __shell.get_var("reset") {
+            reset = __v.to_owned();
+        }
+        if let Some(__v) = __shell.get_var("LANG") {
+            lang = __v.to_owned();
         }
         if let Some(__v) = __shell.get_var("PATH") {
             path = __v.to_owned();
