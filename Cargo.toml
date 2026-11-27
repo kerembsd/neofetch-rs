@@ -1,0 +1,18 @@
+[package]
+name = "neofetch"
+version = "0.1.0"
+edition = "2021"
+description = "Standalone Rust port of dylanaraps/neofetch transpiled with bash2rust"
+license = "MIT"
+repository = "https://github.com/kerembsd/neofetch-rs"
+
+[[bin]]
+name = "neofetch"
+path = "src/main.rs"
+
+[workspace]
+
+[dependencies]
+libc = "0.2"
+regex = "1"
+thiserror = "2.0"

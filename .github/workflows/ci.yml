@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check
+        run: cargo check
+      - name: Build release
+        run: cargo build --release
+      - name: Smoke test
+        run: |
+          ./target/release/neofetch --version
+          ./target/release/neofetch --stdout --config none
